@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KinoUZ | Shaxsiy Kinoteatr</title>
+    <style>
+        /* --- DIZAYN --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #050505; color: white; }
+
+        header {
+            background-color: #000;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #e50914;
+        }
+        .logo { font-size: 24px; color: #e50914; font-weight: 900; cursor: pointer; letter-spacing: 1px; }
+        .logo span { color: #fff; }
+
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { text-decoration: none; color: #aaa; font-weight: 500; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+        /* KONTEYNER */
+        .container { padding: 40px 8%; }
+        .section-title { margin-bottom: 30px; font-size: 26px; font-weight: 300; letter-spacing: 1px; }
+
+        /* GRID */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .movie-card {
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.5s;
+            cursor: pointer;
+            border: 1px solid #222;
+        }
+        .movie-card:hover { transform: scale(1.05); border-color: #e50914; }
+        .movie-card img { width: 100%; height: 320px; object-fit: cover; border-bottom: 1px solid #222; }
+        
+        .movie-info { padding: 15px; }
+        .movie-info h3 { font-size: 17px; margin-bottom: 5px; color: #eee; }
+        .movie-info p { font-size: 13px; color: #777; }
+
+        /* VIDEO MODAL (Shaxsiy Pleer) */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-content { width: 90%; max-width: 900px; position: relative; }
+        .close-btn { 
+            position: absolute; top: -50px; right: 0; color: #fff; 
+            font-size: 40px; cursor: pointer; transition: 0.3s;
+        }
+        .close-btn:hover { color: #e50914; }
+
+        video { 
+            width: 100%; border-radius: 12px; outline: none; 
+            box-shadow: 0 0 30px rgba(229, 9, 20, 0.3);
+            background: #000;
+        }
+
+        footer { text-align: center; padding: 50px; color: #444; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="filterMovies('all')">KINO<span>UZ</span></div>
+        <ul class="nav-links">
+            <li><a onclick="filterMovies('all')" class="menu-item active">Bosh sahifa</a></li>
+            <li><a onclick="filterMovies('kino')" class="menu-item">Kinolar</a></li>
+            <li><a onclick="filterMovies('multfilm')" class="menu-item">Multfilmlar</a></li>
+            <li><a onclick="filterMovies('serial')" class="menu-item">Seriallar</a></li>
+        </ul>
+    </header>
+
+    <div class="container">
+        <h2 id="page-title" class="section-title">Eng so'nggi videolar</h2>
+        
+        <div class="movie-grid">
+            
+            <div class="movie-card" data-type="kino" onclick="playVideo('https://www.w3schools.com/html/mov_bbb.mp4')">
+                <img src="c:\Users\user\Desktop\91e8b28b4cb04f5bd07d7fcd3bf08e16.jpg" alt="Qasoskorlar">
+                <div class="movie-info">
+                    <h3>Qasoskorlar</h3>
+                    <p>Janr: Jangari, Fantastika</p>
+                </div>
+            </div>
+
+            <div class="movie-card" data-type="serial" onclick="playVideo('https://vjs.zencdn.net/v/oceans.mp4')">
+                <img src="c:\Users\user\Desktop\ed908b1cd4e3e778e61023488ba77060.jpg" alt="Sherlok">
+                <div class="movie-info">
+                    <h3>Sherlok Holms</h3>
+                    <p>Janr: Detektiv, Drama</p>
+                </div>
+            </div>
+
+            <div class="movie-card" data-type="multfilm" onclick="playVideo('https://www.w3schools.com/html/movie.mp4')">
+                <img src="c:\Users\user\Desktop\353c6e5c70c755466d66aaf8a768aeaa.jpg" alt="Shrek">
+                <div class="movie-info">
+                    <h3>Shrek</h3>
+                    <p>Janr: Sarguzasht, Komediya</p>
+                </div>
+            </div>
+
+            <div class="movie-card" data-type="multfilm" onclick="playVideo('https://www.w3schools.com/html/mov_bbb.mp4')">
+                <img src="c:\Users\user\Desktop\8c42d85e0a79b539925117004392abfc.jpg" alt="Muz davri">
+                <div class="movie-info">
+                    <h3>Muzlik davri</h3>
+                    <p>Janr: Multfilm, Sarguzasht</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePlayer()">&times;</span>
+            <video id="mainPlayer" controls poster="c:\Users\user\Desktop\91e8b28b4cb04f5bd07d7fcd3bf08e16.jpg">
+                Sizning brauzeringiz videoni qo'llab-quvvatlamaydi.
+            </video>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 KinoUZ Portali. Barcha videolar sifatli formatda.
+    </footer>
+
+    <script>
+        // Filtrlash funksiyasi
+        function filterMovies(category) {
+            const cards = document.querySelectorAll('.movie-card');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const title = document.getElementById('page-title');
+
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if(item.innerText.toLowerCase().includes(category) || (category === 'all' && item.innerText.includes('Bosh'))) {
+                    item.classList.add('active');
+                }
+            });
+
+            title.innerText = category === 'all' ? "Eng so'nggi videolar" : category.charAt(0).toUpperCase() + category.slice(1) + "lar";
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-type') === category) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // Video ko'rish funksiyasi (MP4 va boshqa fayllar uchun)
+        function playVideo(videoUrl) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('mainPlayer');
+            
+            video.src = videoUrl;
+            modal.style.display = "flex";
+            video.play();
+        }
+
+        // Pleerni yopish
+        function closePlayer() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('mainPlayer');
+            
+            video.pause();
+            video.src = "";
+            modal.style.display = "none";
+        }
+
+        // Modal tashqarisini bossa yopish
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target == modal) {
+                closePlayer();
+            }
+        }
+    </script>
+</body>
+</html>
